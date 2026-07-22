@@ -1,0 +1,96 @@
+* {
+	box-sizing: border-box;
+}
+body {
+	font-family: Arial, sans-serif;
+	padding: 20px;
+    background-color: beige;
+}
+
+
+.images {
+    width: 100px;
+}
+
+/* Where the items are displayed */
+#data-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
+    flex-direction: row;
+    background-color: rgb(165, 42, 42);
+    /* margin-bottom: 5px; */
+}
+
+/* The Product card */
+.product-class {
+    padding: 10px;
+    border: solid 10px;
+    border-color: rgb(245, 245, 220);
+    /* border-radius: 25px; */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+
+/* POP UP */
+.modal-hidden {
+    display: none; 
+}
+
+.modal-visible {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.4); 
+    backdrop-filter: blur(8px);           
+    z-index: 999;                      
+}
+
+/* The actual white box inside the blur */
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    font-family: sans-serif;
+}
+
+#close-modal-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+/* Modal internal content styling */
+.modal-detail-img {
+    max-height: 200px;
+    display: block;
+    margin: 0 auto 20px auto;
+}
+
+ /* The form */
+
+.form-submit {
+    bottom: 10px;
+    border: solid 1px;
+    border-radius:20px;
+    padding: 8px;
+    cursor: pointer;
+}
+
+.form-input {
+    border: solid;
+}

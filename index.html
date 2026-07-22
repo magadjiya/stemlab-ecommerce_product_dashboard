@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <title>Product Dashboard</title>
+</head>
+<body>
+
+    <div class="md:flex justify-between">
+        <h1 class="text--500 
+        py-3 px-2 
+        text-5xl italic">E-Store Product Dashboard</h1>
+        <button class="bg-[rgb(165,42,42)] 
+        hover:bg-[rgb(110,28,28)] 
+        text-white font-bold 
+        text-md 
+        px-3 py-1
+        m-9
+        border-b-4 
+        border-[rgb(100,28,28)] 
+        hover:border-[rgb(165,42,42)] 
+        rounded" 
+        onclick="addItem()">➕ADD </button>
+    </div>
+
+    <!-- The Modal Overlay Layer -->
+    <div id="product-modal" class="modal-hidden">
+        <div class="modal-content">
+            <button id="close-modal-btn" class="font-bold" onclick="closePopup()">❌ Close</button>
+            <div id="modal-body"></div>
+        </div>
+    </div>
+    
+    <!-- The actual clothing items fetched from the API -->
+    <div id="data-container"></div>
+
+</body>
+</html>
