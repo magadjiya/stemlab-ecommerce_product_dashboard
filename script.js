@@ -7,7 +7,14 @@ fetch('https://fakestoreapi.com/products')
         allProducts = data;
         showProducts();
     })
-    .catch(error => console.error("Error Loading Products:", error));
+    .catch(error =>{
+        const container = document.getElementById('data-container');
+
+        container.innerHTML = `
+        <h1 class="md:text-9xl">Error fetching API !</h1>`;
+
+        console.error("Error Loading Products:", error);
+    });
 
 
 function showProducts() {
@@ -35,9 +42,11 @@ function showProducts() {
                     </div>
                     
                     <img src="${product.image}" alt="${product.title}" class="images">
-                    <h4>${product.title}</h4>
                     
-                    <button class="bg-[rgb(165,42,42)]
+                    <h4 class="font-semibold
+                    ">${product.title}</h4>
+                    
+                    <button id="view-btn" class="bg-[rgb(165,42,42)]
                         hover:bg-[rgb(100,28,28)]
                         font-bold py-2 px-4 
                         border border-b-4 border-[rgb(100,28,28)] 
