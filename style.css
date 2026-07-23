@@ -10,6 +10,8 @@ body {
 
 .images {
     width: 100px;
+    height: 150px;
+    object-fit: contain;
 }
 
 /* Where the items are displayed */
@@ -18,7 +20,6 @@ body {
     grid-template-columns: repeat(auto-fit, minmax(min(250px, 100%), 1fr));
     flex-direction: row;
     background-color: rgb(165, 42, 42);
-    /* margin-bottom: 5px; */
 }
 
 /* The Product card */
@@ -79,6 +80,11 @@ body {
     max-height: 200px;
     display: block;
     margin: 0 auto 20px auto;
+}
+
+
+#view-btn {
+    margin-top: auto;
 }
 
  /* The form */
