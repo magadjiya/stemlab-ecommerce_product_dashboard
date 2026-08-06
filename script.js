@@ -24,23 +24,9 @@ function showProducts() {
 
         allProducts.forEach(product => {
             container.innerHTML += `
-                <div class="product-class">
-                    <div class="inline-flex mb-4 text-[rgb(245, 245, 220)]">
-                        <button class="bg-[rgb(165,42,42)]
-                        hover:bg-[rgb(100,28,28)]
-                        font-bold py-2 px-4 
-                        border border-b-4 border-[rgb(100,28,28)] 
-                        rounded-l" 
-                        onclick="editItem(${product.id})">Edit</button>
-                        
-                        <button class="bg-[rgb(165,42,42)]
-                        hover:bg-[rgb(100,28,28)] 
-                        font-bold py-2 px-4 
-                        border border-b-4 border-[rgb(100,28,28)] 
-                        rounded-r" 
-                        onclick="deleteItem(${product.id})">Delete</button>
-                    </div>
-                    
+                <div class="product-class 
+                bg-[rgb(165,42,42)]">
+
                     <img src="${product.image}" alt="${product.title}" class="images">
                     
                     <h4 class="font-semibold
@@ -59,29 +45,37 @@ function showProducts() {
 
 
 function viewItem(id) {
-    fetch(`https://fakestoreapi.com/products/${id}`, {
-        method: 'GET'
-    })
-    .then(response => response.json())
-    .then(data => {
-        console.log(`Product ${data.id} fetched`);
-
-        const modalBody = document.getElementById('modal-body');
+    const tobeViewed = allProducts.find(item => item.id === id);
+    
+    const modalBody = document.getElementById('modal-body');
         
-        modalBody.innerHTML = `
-            <span style="font-size: 0.8rem;">Category: ${data.category}</span>
-            <h2>${data.title}</h2>
-            <img src="${data.image}" class="modal-detail-img">
-            <p><strong>Description:</strong> ${data.description}</p>
-            <h3>Price: $${data.price}</h3>
-            <button id="editButton" class="btns" onclick="editItem(${id})">Edit</button>
+    modalBody.innerHTML = `
+        <span style="font-size: 0.8rem;">Category: ${tobeViewed.category}</span>
+        <h2>${tobeViewed.title}</h2>
+        <img src="${tobeViewed.image}" class="modal-detail-img">
+        <p><strong>Description:</strong> ${tobeViewed.description}</p>
+        <h3>Price: $${tobeViewed.price}</h3>
+        <div class="inline-flex mb-4 text-[rgb(245, 245, 220)]">
+            <button class="bg-[rgb(165,42,42)]
+                hover:bg-[rgb(100,28,28)]
+                font-bold py-2 px-4 
+                border border-b-4 border-[rgb(100,28,28)] 
+                rounded-l" 
+            onclick="editItem(${tobeViewed.id})">Edit</button>
+                        
+            <button class="bg-[rgb(165,42,42)]
+                hover:bg-[rgb(100,28,28)] 
+                font-bold py-2 px-4 
+                border border-b-4 border-[rgb(100,28,28)] 
+                rounded-r" 
+            onclick="deleteItem(${tobeViewed.id})">Delete</button>
+        </div>
         `;
 
-        const modalOverlay = document.getElementById('product-modal');
-        modalOverlay.className = 'modal-visible';
-    })
-    .catch(error => console.error('Failed to fetch: ', error));
+    const modalOverlay = document.getElementById('product-modal');
+    modalOverlay.className = 'modal-visible';
 }
+
 
 function closePopup() {
     const modalOverlay = document.getElementById('product-modal');
@@ -203,6 +197,7 @@ function addItem() {
 // THE FORM FOR INPUTING OR EDITING DATA DEPENDING ON THE MODE
 function renderForm(mode, product) {
     return `
+    <div class="mainForm">
         <form>
             <select id="options">
                 <option disabled>Select a category</option>
@@ -227,7 +222,13 @@ function renderForm(mode, product) {
             <label for="price">Price:</label><br><input class="form-input" id="price" type="number" step="any" value="${mode === 'edit' ? product.price : ''}">
             <br><br>
             
-            <input type="submit" value="Submit" class="form-submit">
+            <input type="submit" value="Submit" 
+            class="bg-[rgb(165,42,42)]
+            hover:bg-[rgb(100,28,28)] 
+            font-bold py-2 px-4 
+            border border-b-4 border-[rgb(100,28,28)] 
+            rounded-r">
         </form>
+        </div>
         `;
 }
